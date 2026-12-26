@@ -23,7 +23,7 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sc_common import (ENUMS, load_pack, normalize_type, out, parse_file, scan_cube_blocks, txt)  # noqa: E402
 
-CORE_INT = {"MaxBackupCores", "MaxBlocks", "MinBlocks", "MaxPCU", "MaxPerFaction", "FactionPlayersNeededPerCore",
+CORE_INT = {"MaxBackupCores", "MaxBlocks", "MinBlocks", "MaxPCU", "MaxPerFaction", "MinPerFaction", "FactionPlayersNeededPerCore",
             "MaxPerPlayer", "MinPlayers", "MaxPlayers", "SpeedOverridePriority"}
 CORE_FLOAT = {"ForceBroadCastRange", "MaxMass", "PowerOverclockMultiplier", "PowerOverclockDuration",
               "PowerOverclockCooldown", "PowerOverclockDamagePerSecond"}

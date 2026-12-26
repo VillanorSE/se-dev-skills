@@ -16,7 +16,8 @@ Source: `Config\ModConfig.XmlModels.cs` (`XM`). Element names are case-sensitive
 | `MaxMass` | float, -1 | mass cap **[HARD]** |
 | `MaxBackupCores` | int, -1 | extra cores allowed on a group; above the number the new core is rejected (only when `> 0`) **[HARD]** (`CoreComponent.Authority.cs:86-89`) |
 | `MaxPerPlayer`, `MaxPerFaction` | int, -1 | count of this core type per player / faction; enforced always outside Creative mode, and in Creative-mode worlds only while world `CreativeCoreCountLimitsEnabled` is true **[HARD]** (`Session.Fields.cs:28-34`) |
-| `FactionPlayersNeededPerCore` | int, -1 | faction size needed per core **[SOFT]** (name + `ShouldDeferOwnerLimitValidation`) |
+| `FactionPlayersNeededPerCore` | int, -1 | when `> 0`, the faction limit scales with members: `min(MaxPerFaction, max(MinPerFaction, members / this))` (no cap if `MaxPerFaction` is negative); the owner must be in a faction **[HARD]** (`PerFactionManager.cs`, `GetEffectiveFactionCoreLimit`) |
+| `MinPerFaction` | int, 0 | floor for that scaled limit; no effect unless `FactionPlayersNeededPerCore > 0`. Added in the 2026-12-02 Workshop build **[HARD]** (same method) |
 | `MinPlayers`, `MaxPlayers` | int, -1 | faction player-count gates; below min / at or over max triggers punishment **[HARD]** (`Abilities.cs:190-199`) |
 | `MinFactionRank` | `None`/`Member`/`Leader`/`Founder`, None | rank needed to own the core **[SOFT]** (name only) |
 | `ForceBroadCast`, `ForceBroadCastRange` | false, 0 | force the grid to broadcast **[SOFT]** (name only; not traced) |
